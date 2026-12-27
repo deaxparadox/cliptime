@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cliptime"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=1.26,<3",
+    "onnxruntime>=1.20,<2",
+    "python-xlib==0.33",
+    "tokenizers>=0.21,<1",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+cliptime = "cliptime.cli:main"
+
+[tool.setuptools.package-data]
+cliptime = ["schema.sql", "fixtures/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
